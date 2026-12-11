@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>by wassaqw — Кубик Таймер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand-badge">by wassaqw</div>
+
+      <div class="summary-box">
+        <div class="summary-head">
+          <span></span>
+          <span>current</span>
+          <span>best</span>
+        </div>
+        <div class="summary-row">
+          <span>time</span>
+          <span id="curTime">-</span>
+          <span id="bestTime">-</span>
+        </div>
+        <div class="summary-row">
+          <span>mo3</span>
+          <span id="curMo3">-</span>
+          <span id="bestMo3">-</span>
+        </div>
+        <div class="summary-row">
+          <span>ao5</span>
+          <span id="curAo5">-</span>
+          <span id="bestAo5">-</span>
+        </div>
+        <div class="summary-row">
+          <span>ao12</span>
+          <span id="curAo12">-</span>
+          <span id="bestAo12">-</span>
+        </div>
+      </div>
+
+      <div class="mean-box">
+        <div>solve: <span id="solveCount">0/0</span></div>
+        <div>mean: <span id="meanTime">-</span></div>
+      </div>
+
+      <div class="table-header-bar">
+        <button id="clearHistoryBtn" type="button" title="Очистить историю текущего куба">✕</button>
+        <span>time</span>
+        <span>ao5</span>
+        <span>ao12</span>
+      </div>
+
+      <ul id="historyList"></ul>
+    </aside>
+
+    <div class="main-area">
+      <header class="top-bar">
+        <div class="top-controls">
+          <select id="cubeType">
+            <option value="2x2">2x2</option>
+            <option value="3x3" selected>3x3</option>
+            <option value="4x4">4x4</option>
+            <option value="5x5">5x5</option>
+            <option value="6x6">6x6</option>
+            <option value="7x7">7x7</option>
+            <option value="pyraminx">Pyraminx (пирамидка)</option>
+            <option value="megaminx">Megaminx (12-гранник)</option>
+          </select>
+          <button id="genBtn" type="button">Новый скрамбл</button>
+        </div>
+        <div id="scramble"></div>
+      </header>
+
+      <main class="stage">
+        <div id="recordBanner"></div>
+
+        <div class="timer-line">
+          <div id="timer">0.00</div>
+          <div id="diffBadge"></div>
+        </div>
+
+        <div class="live-avgs">
+          <div>ao5: <span id="liveAo5">-</span></div>
+          <div>ao12: <span id="liveAo12">-</span></div>
+        </div>
+
+        <div class="controls-row">
+          <button id="btn" type="button">Старт</button>
+          <button id="plus2CurrentBtn" type="button" class="quick-pen">+2</button>
+          <button id="dnfCurrentBtn" type="button" class="quick-pen">DNF</button>
+        </div>
+
+        <div id="cubeNet"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="mwe.js"></script>
+</body>
+</html>
